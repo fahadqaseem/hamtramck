@@ -9,6 +9,8 @@ A map viewer and draft data for the whole 1949-1951 Sanborn fire-insurance map o
 ![Close-up of part of Goodson Avenue: purple outline, red centre point, house number](images/closeup_w1.jpg)
 
 ## Open the map
+**Live map:** https://fahadqaseem.github.io/hamtramck/
+
 1. Download this repository (green **Code** button, then **Download ZIP**), unzip it, and double-click `index.html` (Chrome or Edge). No internet and no server are needed.
 2. If the repository has a web page switched on (Settings, Pages), the same map opens from its web address.
 
