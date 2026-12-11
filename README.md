@@ -1,10 +1,10 @@
 # Hamtramck Sanborn map 1949-1951: building map
 
-A map viewer and draft data for the whole 1949-1951 Sanborn fire-insurance map of Hamtramck, Michigan: 12,272 buildings, each with an outline, a centre point, a street, a material guess and, for 5,038 of them, a house number.
+A map viewer and draft data for the whole 1949-1951 Sanborn fire-insurance map of Hamtramck, Michigan: 15,081 outlines (buildings, including many garages and sheds), each with a centre point; most have a street and a material guess, and 8,717 have a house number.
 
 ## The map
 
-![The whole map: 12,272 buildings. Green number = fits its street, orange = check, purple = no number yet](images/overview_map.jpg)
+![The whole map: 15,081 outlines. Green = house number read with confidence, orange = number to check, purple = no number yet](images/overview_map.jpg)
 
 ![Close-up of part of Goodson Avenue: purple outline, red centre point, house number](images/closeup_w1.jpg)
 
@@ -19,11 +19,12 @@ A map viewer and draft data for the whole 1949-1951 Sanborn fire-insurance map o
 - `data/draft_buildings_all.csv` - one row per building: position, address number, street, trust class, flags.
 - `data/draft_points_all.geojson` - the same table as centre points.
 - `data/draft_buildings_polygons_with_attributes.geojson` - the outlines with the same columns (ready for ArcGIS: Content, New item, upload the file and publish as a hosted layer).
-- `deck/` - the results presentation (PDF and PowerPoint).
+- `deck/` - the results presentation (PDF and PowerPoint); its figures describe the earlier draft.
 
 ## How to read the draft
-- Every row is a first draft. `number_class`: **confident** (follows its street and two sources agree), **likely** (follows its street), **check** (everything else), **none** (no number read).
-- Accuracy, measured on the hand-made buildings in three test windows: about 76 in 100 hand-made buildings have an outline within 5 m; a house number, when given, is right about 65 in 100 times; confident numbers are right 47 of 49 times.
+- Every row is a first draft. `number_class`: **confident** (follows its street and two separate readings agree), **likely** (follows its street), **check** (everything else), **none** (no number read).
+- Accuracy, checked against 495 hand-made buildings that were kept aside while the draft was made: 95 in 100 have an outline centred within 5 m; a house number is given for 408 of them and 293 of those are right (about 72 in 100); confident numbers are right 209 of 212 times, likely 30 of 49, check 54 of 147. The garages and sheds have only been spot-checked.
+- Building ids differ from the earlier draft, so corrections saved in a browser for that draft are not carried over.
 - **Edit mode** in the map lets a reader correct a building, add a missing one and download the corrections as a CSV.
 
 ## Credits

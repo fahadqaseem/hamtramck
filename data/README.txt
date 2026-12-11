@@ -1,2 +1,3 @@
-Whole-map draft, 12,272 buildings. All values are a first draft to be checked.
-Columns: id, lon, lat (WGS 84), area_m2, window (w1-w3 = the three test windows, rest = elsewhere), outline_pass (1 = first outline pass, 2 = found in a second look), address_number, street, address_draft, number_class (confident / likely / check / none), street_fit, number_confidence, street_check_flag, source.
+Whole-map draft, 15,081 buildings (outlines include many garages and sheds). All values are a first draft to be checked.
+Columns: id, lon, lat (WGS 84), area_m2, window (w1-w3 = the three test windows, rest = elsewhere), address_number, street, address_draft, number_class (confident / likely / check / none), street_fit, number_confidence, street_check_flag, map_year, map_volume, map_sheet, source.
+Building ids differ from the earlier draft.

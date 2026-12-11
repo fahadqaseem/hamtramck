@@ -42,13 +42,12 @@
       <label><input type="checkbox" id="lpts" checked> Centroid points (one dot per building)</label>
       <label><input type="checkbox" id="lnum" checked> House numbers read</label>
       <label><input type="checkbox" id="lhand"> Hand-made buildings (answer key, <span id="nhand"></span>)</label>
-      <label><input type="checkbox" id="lwin" checked> Window boxes (areas that have a draft)</label>
+      <label><input type="checkbox" id="lwin" checked> Test window boxes</label>
       <label><input type="checkbox" id="lonlycheck"> Only buildings that need checking</label>
     </fieldset>
     <fieldset><legend>Colour outlines by</legend>
       <label><input type="radio" name="mode" value="num" checked> Number status</label>
-      <label><input type="radio" name="mode" value="src"> Where the number came from</label>
-      <label><input type="radio" name="mode" value="conf"> Outline confidence</label>
+      <label><input type="radio" name="mode" value="src"> How the number was read</label>
       <label><input type="radio" name="mode" value="mat"> Material (draft)</label>
       <div id="legend" class="muted" style="margin-top:6px"></div>
     </fieldset>
@@ -70,7 +69,7 @@
         <div class="muted" style="margin-top:6px">Corrections are saved in this browser. Download the CSV and send it to the project team.</div>
       </div>
     </fieldset>
-    <div class="muted">Drag to move, wheel or the + and - buttons to zoom. Numbers appear when you zoom in. Numbers come from the sharp Library of Congress sheets where one could be lined up, and otherwise from the sharp level-20 map tiles (window 1 only for now). Zoom in far enough and the sharp tiles replace the soft map.</div>
+    <div class="muted">Drag to move, wheel or the + and - buttons to zoom. Numbers appear when you zoom in. Numbers were read from the clipped Sanborn sheets. Zoom in far enough and the sharp tiles replace the soft map.</div>
   </div>
   <div id="stage">
     <canvas id="cv"></canvas>
@@ -86,7 +85,7 @@
   var view={x:0,y:0,s:0.1}, dpr=window.devicePixelRatio||1, sel=null, selHand=null;
   var opt={draft:true,pts:true,num:true,hand:false,win:true,onlycheck:false,mode:'num',review:false};
   // edit mode state (kept in this browser only)
-  var KEY='hamtramck_review_v1', corr={}, missing=[], addMode=false;
+  var KEY='hamtramck_review_v2', corr={}, missing=[], addMode=false;
   var REVCOL={'right':'#0d47a1','fixed':'#00838f','wrong':'#b71c1c','unsure':'#6a1b9a'};
   try{var sv=JSON.parse(localStorage.getItem(KEY)||'null'); if(sv){corr=sv.corr||{};missing=sv.missing||[];}}catch(e){}
   function persist(){try{localStorage.setItem(KEY,JSON.stringify({corr:corr,missing:missing}));}catch(e){}}
@@ -126,12 +125,11 @@
     }
   }
   function colourFor(b){
-    if(opt.mode==='conf'){var c=b.cf; return c>=0.9?'#2e7d32':(c>=0.8?'#f9a825':'#c62828');}
     if(opt.mode==='mat'){return b.mt==='Wood'?'#f9a825':(b.mt==='Brick'?'#d81b60':(b.mt==='Concrete'?'#1e88e5':'#777'));}
-    if(opt.mode==='src'){return !b.n?'#7a1fa2':(b.ns==='tile'?'#1e88e5':'#2e7d32');}
+    if(opt.mode==='src'){return !b.n?'#7a1fa2':(b.ns==='one'?'#1e88e5':'#2e7d32');}
     if(!b.n) return '#7a1fa2'; return b.ck?'#ef6c00':'#2e7d32';
   }
-  var LEG={src:[['#2e7d32','number from a sharp Library of Congress sheet'],['#1e88e5','number from the sharp map tiles (level 20)'],['#7a1fa2','no number read']],num:[['#2e7d32','number read, confident'],['#ef6c00','number read, needs check'],['#7a1fa2','no number read']],conf:[['#2e7d32','confidence 0.9 or more'],['#f9a825','0.8 to 0.9'],['#c62828','under 0.8']],mat:[['#f9a825','wood (yellow)'],['#d81b60','brick (pink/red)'],['#1e88e5','concrete/stone (blue)'],['#777','not guessed']]};
+  var LEG={src:[['#2e7d32','two separate readings agree'],['#1e88e5','one reading only'],['#7a1fa2','no number read']],num:[['#2e7d32','number read, confident'],['#ef6c00','number read, needs check'],['#7a1fa2','no number read']],mat:[['#f9a825','wood (yellow)'],['#d81b60','brick (pink/red)'],['#1e88e5','concrete/stone (blue)'],['#777','not guessed']]};
   function legend(){var h='';LEG[opt.mode].forEach(function(l){h+='<div><span class="sw" style="background:'+l[0]+'"></span> '+l[1]+'</div>';});document.getElementById('legend').innerHTML=h;}
   function path(r){ctx.beginPath();for(var i=0;i<r.length;i++){var x=(r[i][0]-view.x)*view.s,y=(r[i][1]-view.y)*view.s; if(i)ctx.lineTo(x,y); else ctx.moveTo(x,y);} ctx.closePath();}
   function draw(){
@@ -174,11 +172,9 @@
     h+='<div><b>Street (draft)</b> '+(b.st?esc(b.st.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();}))+(b.sk?' <span class="muted">(check)</span>':''):'not read'+(b.sm?' <span class="muted">('+esc(b.sm)+')</span>':''))+'</div>';
     if(b.n && b.st) h+='<div><b>Draft address</b> '+esc(b.n)+' '+esc(b.st.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();}))+(b.ck||b.sk?' <span class="muted">(check)</span>':'')+'</div>';
     if(b.n){h+='<div><b>Number confidence</b> '+b.nc+'</div><div><b>Needs check</b> '+(b.ck?'yes':'no')+'</div>';}
-    if(b.n&&b.cl){h+='<div><b>Trust class</b> '+(b.cl==='confident'?'confident (sheet and sharp tile agree, fits its street)':(b.cl==='likely'?'likely (fits its street)':'check (does not fit its street, or one source only)'))+'</div>';}
-    h+='<div><b>Outline confidence</b> '+b.cf+'</div><div><b>Area</b> '+b.a+' m&sup2;</div>';
+    if(b.n&&b.cl){h+='<div><b>Trust class</b> '+(b.cl==='confident'?'confident (two readings agree, fits its street)':(b.cl==='likely'?'likely (fits its street)':'check (does not clearly fit its street)'))+'</div>';}
+    h+='<div><b>Area</b> '+b.a+' m&sup2;</div>';
     h+='<div><b>Material (draft)</b> '+(b.mt?esc(b.mt)+' ('+b.mc+')':'none')+'</div><div><b>Window</b> '+b.w+'</div>';
-    if(b.n && b.ns==='sheet') h+='<div><b>Number read from</b> sheet '+esc(b.sh.replace('03985_',''))+'</div>';
-    if(b.n && b.ns==='tile') h+='<div><b>Number read from</b> sharp map tiles, read '+b.rt+' time(s)</div>';
     var rv=corr[b.id]; h+='<div><b>Status</b> '+(rv?('corrected: '+esc(rv.status)+(rv.by?' by '+esc(rv.by):'')):'Not yet confirmed')+'</div>'; document.getElementById('info').innerHTML=h; renderForm(b);
   }
   function showHand(h){
