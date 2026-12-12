@@ -13,6 +13,8 @@ A map viewer and draft data for the whole 1949-1951 Sanborn fire-insurance map o
 
 **Earlier draft of 10 December, for comparison:** https://fahadqaseem.github.io/hamtramck/v3/
 
+**First version of 30 November:** https://fahadqaseem.github.io/hamtramck/first/
+
 1. Download this repository (green **Code** button, then **Download ZIP**), unzip it, and double-click `index.html` (Chrome or Edge). No internet and no server are needed.
 2. If the repository has a web page switched on (Settings, Pages), the same map opens from its web address.
 
