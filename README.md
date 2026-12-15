@@ -15,6 +15,13 @@ A map viewer and draft data for the whole 1949-1951 Sanborn fire-insurance map o
 
 **First version of 30 November:** https://fahadqaseem.github.io/hamtramck/first/
 
+**Newer versions, for comparison:**
+- Version 5: outlines retrained: https://fahadqaseem.github.io/hamtramck/v5/
+- Version 5b: sharper outlines: https://fahadqaseem.github.io/hamtramck/v5b/
+- Version 6: hand-drawn buildings added, with estimated numbers: https://fahadqaseem.github.io/hamtramck/v6/
+- Version 7: numbers checked against the street lists: https://fahadqaseem.github.io/hamtramck/v7/
+- Version 8: whole rows matched to the street lists: https://fahadqaseem.github.io/hamtramck/v8/
+
 1. Download this repository (green **Code** button, then **Download ZIP**), unzip it, and double-click `index.html` (Chrome or Edge). No internet and no server are needed.
 2. If the repository has a web page switched on (Settings, Pages), the same map opens from its web address.
 
